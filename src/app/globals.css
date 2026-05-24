@@ -1,0 +1,79 @@
+@import "tailwindcss";
+:root {
+  /* Color Tokens */
+  --honey-gold: #C8901A;
+  --honey-light: #E8B84B;
+  --honey-pale: #F5E8C0;
+  --obsidian: #080808;
+  --zinc-deep: #111111;
+  --zinc-mid: #1A1A1A;
+  --zinc-mute: #2A2A2A;
+  --cream: #F5EDD6;
+  --text-primary: #F0EBE0;
+  --text-secondary: #8A8070;
+  --text-muted: #4A4540;
+
+  /* Typography Scale */
+  --font-display: 'Cormorant Garamond', serif;
+  --font-body: 'DM Sans', sans-serif;
+
+  /* Spacing */
+  --section-px: clamp(1.5rem, 5vw, 6rem);
+  --section-py: clamp(5rem, 10vw, 10rem);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: auto; /* Lenis handles this */
+}
+
+body {
+  background: var(--obsidian);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Typography Utilities */
+.font-display { font-family: var(--font-display); }
+.font-body    { font-family: var(--font-body); }
+
+/* Grain texture overlay — applied to sections needing texture */
+.grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Honey glow utility */
+.honey-glow {
+  text-shadow: 0 0 80px rgba(200, 144, 26, 0.3);
+}
+
+/* Horizontal rule */
+.rule {
+  width: 100%;
+  height: 0.5px;
+  background: linear-gradient(90deg, transparent, var(--zinc-mute), transparent);
+}
+
+/* Selection color */
+::selection {
+  background: rgba(200, 144, 26, 0.25);
+  color: var(--honey-light);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--obsidian); }
+::-webkit-scrollbar-thumb { background: var(--zinc-mute); border-radius: 2px; }
